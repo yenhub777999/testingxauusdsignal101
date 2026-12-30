@@ -68,7 +68,7 @@ def headlines():
         return "(headlines unavailable)"
 
 def main():
-    m15 = candles("15min", 15)
+    m15 = candles("5min", 5)
     h1 = [r[3] for r in candles("1h", 60)]
     close = [r[3] for r in m15]
     fast, slow = ema(close, 20), ema(close, 50)
@@ -81,7 +81,7 @@ def main():
         return
 
     # skip old candles (weekend, holiday)
-    if NOW - m15[-1][0] > timedelta(minutes=35):
+    if NOW - m15[-1][0] > timedelta(minutes=11):
         return
     buy = fast[-2] <= slow[-2] and fast[-1] > slow[-1] and 50 < r < 70 and trend_up
     sell = fast[-2] >= slow[-2] and fast[-1] < slow[-1] and 30 < r < 50 and not trend_up
@@ -98,7 +98,7 @@ def main():
     send(f"{side} XAUUSD around {price:.2f}\n"
          f"Stop loss: {price - d * 1.5 * a:.2f} ({1.5 * a:.2f} away)\n"
          f"Take profit: {price + d * 3 * a:.2f} ({3 * a:.2f} away)\n\n"
-         f"Why:\n- 15m EMA20 crossed {'above' if buy else 'below'} EMA50\n"
+         f"Why:\n- 5m EMA20 crossed {'above' if buy else 'below'} EMA50\n"
          f"- 1H trend is {'up' if trend_up else 'down'}\n- RSI {r:.0f}\n- {note}\n\n"
          f"Latest headlines (read them, not scored):\n{headlines()}")
 
